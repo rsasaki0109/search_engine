@@ -6,3 +6,4 @@ search.db-*
 evaluation/local-report.json
 backups/
 evaluation/local-performance.json
+_site/
