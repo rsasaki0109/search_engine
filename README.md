@@ -8,6 +8,8 @@
 
 *実際のUIを使用したデモです。表示内容はサンプルデータです。*
 
+**▶ [ブラウザで試す（GitHub Pagesデモ）](https://rsasaki0109.github.io/search_engine/)** — インストール不要。`app.py` をそのままブラウザ内のPython（Pyodide）とSQLite FTS5で動かし、サンプルの技術ドキュメント33ページを検索できます。URL登録・クロールはブラウザの制約（CORS・robots.txt）のためローカル版のみです。
+
 URL登録 → 同一サイトのクロール → 全文検索ができる、小さな検索エンジン。Python標準ライブラリとSQLiteだけで動きます。APIキー・外部パッケージ不要。
 
 ## v0.1に向けて
@@ -25,6 +27,14 @@ URL登録 → 同一サイトのクロール → 全文検索ができる、小�
 10万ページの負荷試験では、8並列の検索APIでp95が211.2msから143.4msに改善しました。実資料502件と抜粋99,498件を使ったローカル測定です。[10万ページの測定条件と再現手順](evaluation/PERFORMANCE.md#10万ページ8並列の検索api2026-11-18)
 
 同じ検索を繰り返す負荷では、10万ページ・8並列でキャッシュ有効時のp95は8.6msでした。検索キャッシュはアプリ起動時に有効で、`python app.py --no-search-cache` で無効にできます。[反復検索の測定条件](evaluation/PERFORMANCE.md#10万ページでの反復検索)
+
+## GitHub Pagesデモ
+
+`main` へのpushで `.github/workflows/pages.yml` が `python demo/build.py` を実行し、`_site/` を公開します。初回のみリポジトリの Settings → Pages → Source を **GitHub Actions** にしてください。ローカル確認は `python demo/build.py && python -m http.server -d _site` で http://127.0.0.1:8000 を開きます。
+
+- `demo/demo.js`: ページの `/api/*` 通信を横取りし、Pyodide上の `app.Handler` に渡す
+- `demo/bridge.py`: HTTPサーバーなしで `app.Handler` を呼ぶ（クロール系APIは403で案内）
+- `demo/pages.json`: デモ用サンプル（タイトル・URLは実在の公式ドキュメント、本文は独自の要約）
 
 ## 起動
 
